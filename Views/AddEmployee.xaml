@@ -1,0 +1,128 @@
+﻿<UserControl x:Class="CorpPortal.AddEmployee"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:CorpPortal"
+             xmlns:vm="clr-namespace:CorpPortal.ViewModels"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.DataContext>
+        <vm:EmployeesCreatorViewModel/>
+    </UserControl.DataContext>
+    <UserControl.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="Grid.Column" Value="2"></Setter>
+            <Setter Property="HorizontalAlignment" Value="Left"></Setter>
+            <Setter Property="VerticalAlignment" Value="Center"></Setter>
+            <Setter Property="Height" Value="35"></Setter>
+            <Setter Property="Width" Value="200"></Setter>
+            <Setter Property="FontSize" Value="20"></Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type TextBox}">
+                        <Border x:Name="border"
+    Background="{TemplateBinding Background}"
+    BorderBrush="{TemplateBinding BorderBrush}"
+    BorderThickness="{TemplateBinding BorderThickness}"
+    CornerRadius="10"
+    SnapsToDevicePixels="True">
+                            <Grid>
+                                <ScrollViewer x:Name="PART_ContentHost" />
+                                <TextBlock x:Name="textBlock"
+               Margin="0,0,0,0"
+               Foreground="{TemplateBinding BorderBrush}"
+               IsHitTestVisible="False"
+               Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+               Visibility="Collapsed" />
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Text" Value="">
+                                <Setter TargetName="textBlock" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Opacity" Value="0.56" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#FF7EB4EA" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#FF569DE5" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="Grid.Column" Value="1"></Setter>
+            <Setter Property="VerticalAlignment" Value="Center"></Setter>
+            <Setter Property="HorizontalAlignment" Value="Right"></Setter>
+            <Setter Property="FontSize" Value="15"></Setter>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <Label Content="Добавьте сотрудника" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="25" FontWeight="Bold"></Label>
+
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition Height="70"></RowDefinition>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition></ColumnDefinition>
+                <ColumnDefinition Width="90"></ColumnDefinition>
+                <ColumnDefinition Width="270"></ColumnDefinition>
+                <ColumnDefinition></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+
+            <Label Grid.Row="0" Content="Имя:"></Label>
+            <Label Grid.Row="1" Content="Логин:"></Label>
+            <Label Grid.Row="2" Content="Пароль:"></Label>
+            <Label Grid.Row="3" Content="Отдел:"></Label>
+            <Label Grid.Row="4" Content="Телефон:"></Label>
+            <Label Grid.Row="5" Content="Права:"></Label>
+
+            <TextBox Text="{Binding Login, UpdateSourceTrigger=PropertyChanged}" x:Name="EmployeeNameTextBox" Grid.Row="0"></TextBox>
+            <TextBox Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}" x:Name="LoginTextBox" Grid.Row="1"></TextBox>
+            <TextBox Text="{Binding Full_name, UpdateSourceTrigger=PropertyChanged}" x:Name="PasswordTextBox" Grid.Row="2"></TextBox>
+            <TextBox Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}" x:Name="PhoneTextBox" Grid.Row="4"></TextBox>
+            <ComboBox ItemsSource="{Binding Departments}" DisplayMemberPath="Department_Name" SelectedValuePath="Department_ID" SelectedValue="{Binding Department_ID, UpdateSourceTrigger=PropertyChanged}" x:Name="DepartmentComboBox" Grid.Column="2" Grid.Row="3" Width="200" Height="35" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="20">
+            </ComboBox>
+            <ComboBox SelectedIndex="{Binding Role_ID, UpdateSourceTrigger=PropertyChanged}" x:Name="PermissionComboBox" Grid.Column="2" Grid.Row="5" Width="200" Height="35" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="20">
+                <ComboBoxItem>админ</ComboBoxItem>
+                <ComboBoxItem>пользователь+</ComboBoxItem>
+                <ComboBoxItem>пользователь</ComboBoxItem>
+            </ComboBox>
+
+            <Button Command="{Binding AddCommand}" Content="Добавить" FontSize="14" Grid.Row="6" Grid.Column="2" Height="60" FontWeight="Bold" Width="170" HorizontalAlignment="Left" VerticalAlignment="Center">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border 
+                            Width="{TemplateBinding Width}" 
+                            Height="{TemplateBinding Height}" 
+                            Background="{DynamicResource ButtonColor}"
+                            CornerRadius="20" 
+                            BorderBrush="Black" 
+                            BorderThickness="1">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,81 @@
+# Общие файлы .NET
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userprefs
+*.cache
+*.vspscc
+*.vssscc
+*_i.c
+*_p.c
+*.ncb
+*.ilk
+*.meta
+*.pdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*.log
+*.vsdx
+*.sln.docstates
+*.cab
+*.msi
+*.msm
+*.msp
+*.cd
+*.pl
+*.orig
+
+# WPF специфичные файлы
+.g.cs
+.g.i.cs
+
+# NuGet пакеты
+.nuget/
+*.nupkg
+nuget.exe
+
+# Резервные копии и временные файлы
+*.Backup*.cs
+*.backup*.cs
+*.[Cc]ache
+*.bak
+
+# Файлы проектов
+_ReSharper.*
+*.resharper
+*.csproj.user
+
+# Исключения
+!**/[Bb]in/ClassLibrary1/
+!**/[Oo]bj/ClassLibrary1/
+
+# Макросы Studio
+*.sass-cache/
+
+# Тестовые результаты
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# Пакеты
+packages/
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# MacOS
+.DS_Store
+
+# Windows
+Thumbs.db

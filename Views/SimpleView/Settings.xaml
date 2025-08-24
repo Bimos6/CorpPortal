@@ -1,0 +1,52 @@
+﻿<UserControl x:Class="CorpPortal.Settings"
+             xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:CorpPortal"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             BorderBrush="Gray"
+             BorderThickness="3,3,0,3">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+            </Grid.RowDefinitions>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+
+                <Label HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20" FontWeight="Bold" Content="Тема приложения"></Label>
+                
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition></ColumnDefinition>
+                        <ColumnDefinition></ColumnDefinition>
+                        <ColumnDefinition></ColumnDefinition>
+                        <ColumnDefinition></ColumnDefinition>
+                        <ColumnDefinition></ColumnDefinition>
+                        <ColumnDefinition></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Column="1" Click="ColorBlue" HorizontalAlignment="Center" VerticalAlignment="Center" Height="50" Width="50" mah:ControlsHelper.CornerRadius="30" BorderBrush="AliceBlue" Background="{DynamicResource MahApps.Brushes.Accent}"></Button>
+                    <Button Grid.Column="2" Click="ColorRed" HorizontalAlignment="Center" VerticalAlignment="Center" Height="50" Width="50" mah:ControlsHelper.CornerRadius="30" BorderBrush="AliceBlue" Background="#ff6666"></Button>
+                    <Button Grid.Column="3" Click="ColorGreen" HorizontalAlignment="Center" VerticalAlignment="Center" Height="50" Width="50" mah:ControlsHelper.CornerRadius="30" BorderBrush="AliceBlue" Background="#99ff99"></Button>
+                    <Button Grid.Column="4" Click="ColorYellow" HorizontalAlignment="Center" VerticalAlignment="Center" Height="50" Width="50" mah:ControlsHelper.CornerRadius="30" BorderBrush="AliceBlue" Background="#ffde5a"></Button>
+
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,42 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Style x:Key="WindowColorBlue" TargetType="{x:Type mah:MetroWindow}">
+        <Setter Property="GlowBrush" Value="{DynamicResource MahApps.Brushes.Accent}"></Setter>
+        <Setter Property="BorderThickness" Value="5"></Setter>
+        <Setter Property="Background" Value="AliceBlue"></Setter>
+    </Style>
+    <Style x:Key="WindowColorRed" TargetType="{x:Type mah:MetroWindow}">
+        <Setter Property="GlowBrush" Value="#ff6666"></Setter>
+        <Setter Property="BorderThickness" Value="5"></Setter>
+        <Setter Property="Background" Value="#ffcccc"></Setter>
+    </Style>
+    <Style x:Key="WindowColorGreen" TargetType="{x:Type mah:MetroWindow}">
+        <Setter Property="GlowBrush" Value="#99ff99"></Setter>
+        <Setter Property="BorderThickness" Value="5"></Setter>
+        <Setter Property="Background" Value="#b3ffb3"></Setter>
+    </Style>
+    <Style x:Key="WindowColorYellow" TargetType="{x:Type mah:MetroWindow}">
+        <Setter Property="GlowBrush" Value="#ffde5a"></Setter>
+        <Setter Property="BorderThickness" Value="5"></Setter>
+        <Setter Property="Background" Value="#ffff99"></Setter>
+    </Style>
+
+    <Style TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Bahnschrift SemiBold"/>
+    </Style>
+    <Style TargetType="TextBox">
+        <Setter Property="FontFamily" Value="Bahnschrift SemiBold"/>
+    </Style>
+    <Style TargetType="Label">
+        <Setter Property="FontFamily" Value="Bahnschrift SemiBold"/>
+    </Style>
+    <Style TargetType="Button">
+        <Setter Property="FontFamily" Value="Bahnschrift SemiBold"/>
+    </Style>
+    
+
+    <SolidColorBrush x:Key="ButtonColor" Color="Gray"/>
+
+</ResourceDictionary>
